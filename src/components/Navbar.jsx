@@ -5,7 +5,7 @@ function Navbar() {
   const user = JSON.parse(localStorage.getItem("user"));
 
   const favorites = useSelector(
-    state => state.favorites
+    (state) => state.favorites
   );
 
   return (
@@ -18,14 +18,29 @@ function Navbar() {
         Favorites ({favorites.length})
       </Link>
 
-      {!user && (
+      {user && (
         <>
-          <Link to="/register">Register</Link>
-          <Link to="/login">Login</Link>
+          <Link to="/my-bookings">
+            My Bookings
+          </Link>
+
+          <Link to="/logout">
+            Logout
+          </Link>
         </>
       )}
 
-      {user && <Link to="/logout">Logout</Link>}
+      {!user && (
+        <>
+          <Link to="/register">
+            Register
+          </Link>
+
+          <Link to="/login">
+            Login
+          </Link>
+        </>
+      )}
     </nav>
   );
 }

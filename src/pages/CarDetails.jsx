@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { Link } from "react-router-dom";
 
 function CarDetails() {
   const { id } = useParams();
@@ -58,6 +59,13 @@ function CarDetails() {
 
       <h3>Rating</h3>
       <p>{car.rating}</p>
+
+      <Link
+           to={`/book-car/${car.id}`}
+          className="add-btn"
+             >
+            Book Now
+             </Link>
 
       <h3>Features</h3>
 

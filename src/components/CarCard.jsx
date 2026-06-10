@@ -6,9 +6,24 @@ import { addFavorite } from "../features/favoriteSlice";
 function CarCard({ car, getCars }) {
   const dispatch = useDispatch();
 
+  function handleFavorite() {
+    dispatch(addFavorite(car));
+
+    alert(`${car.name} added to Favorites ❤️`);
+  }
+
   async function deleteCar() {
-    await api.delete(`/cars/${car.id}`);
-    getCars();
+    const confirmDelete = window.confirm(
+      `Are you sure you want to delete ${car.name}?`
+    );
+
+    if (confirmDelete) {
+      await api.delete(`/cars/${car.id}`);
+
+      alert("🗑️ Car deleted successfully!");
+
+      getCars();
+    }
   }
 
   return (
@@ -25,9 +40,9 @@ function CarCard({ car, getCars }) {
 
       <button
         className="favorite-btn"
-        onClick={() => dispatch(addFavorite(car))}
+        onClick={handleFavorite}
       >
-        ❤ Add Favorite
+        ❤️ Add Favorite
       </button>
 
       <div className="card-actions">

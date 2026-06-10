@@ -5,12 +5,14 @@ import Cars from "../pages/Cars";
 import CarDetails from "../pages/CarDetails";
 import AddCar from "../pages/AddCar";
 import EditCar from "../pages/EditCar";
-
-import Register from "../pages/Register";
-import Login from "../pages/Login";
-import Logout from "../pages/Logout";
-import ProtectedRoute from "./ProtectedRoute";
 import Favorites from "../pages/Favorites";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
+import Logout from "../pages/Logout";
+import BookCar from "../pages/BookCar";
+import MyBookings from "../pages/MyBookings";
+
+import ProtectedRoute from "./ProtectedRoute";
 
 function AppRoutes() {
   return (
@@ -38,8 +40,27 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+
       <Route path="/favorites" element={<Favorites />} />
-      
+
+      <Route
+        path="/book-car/:id"
+        element={
+          <ProtectedRoute>
+            <BookCar />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/my-bookings"
+        element={
+          <ProtectedRoute>
+            <MyBookings />
+          </ProtectedRoute>
+        }
+      />
+
       <Route path="/register" element={<Register />} />
 
       <Route path="/login" element={<Login />} />
